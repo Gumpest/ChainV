@@ -1,0 +1,8 @@
+# Supplemental dependencies for the exported source.
+# Install inside an environment with a compatible customized vLLM engine.
+shapely
+aiohttp
+requests
+qwen-vl-utils
+matplotlib
+python-Levenshtein

@@ -1,0 +1,881 @@
+{
+  "upstream_repository": "https://github.com/XiaomiMiMo/lmms-eval",
+  "upstream_commit": "5b968022d041c0f88b2de96c42056952f0e505d2",
+  "files": [
+    {
+      "path": "lmms-eval/README.md",
+      "sha256": "5398111fd46117891ef4420c5ea694a74ec309d0d44a07dcc80f84f5ad9a2c70",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/__main__.py",
+      "sha256": "001fdfee7eb3c45e5b09a3dad063a22c688fe7d1cc9c69d661a96c01e5477423",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/api/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/api/filter.py",
+      "sha256": "221905dd75d14b0331dbdd921cfaf1004f2c5c81424bf49e859faf14ca946f04",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/api/group.py",
+      "sha256": "29a767c5ddfbcf89133e2ab97594f281d9d3fa756bb7e33f590802433f099acb",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/api/instance.py",
+      "sha256": "b082825d1c703391211ae1125f4e4d320e6c0ce6e91c0d43a892a910ca2903ef",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/api/metrics.py",
+      "sha256": "f1ab6cc1dcddd59fc88039038f829371d567e440b381f0b6cad2489288839671",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/api/model.py",
+      "sha256": "cbcc8577ee38030c96b85b1d68c98d374289d874b7cf6eda66c23d296642375b",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/api/registry.py",
+      "sha256": "2e7aca1b50312014c4bd6952eb0e7512bc7570b77270801c5c08e5f60bd06d62",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/api/samplers.py",
+      "sha256": "1d790b96226da5c3882395bef88700203138e0d766b3c5017c1c4abd5e8215bd",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/api/task.py",
+      "sha256": "3c2bc20dcfdf402aeec1aa45c33b2daa1dd17099eedd3410f0a6f2d6759a7709",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/caching/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/caching/cache.py",
+      "sha256": "903f161ad31f5ff202ed4832175761807fbbb618df4be8b2368745cdeb908d66",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/evaluator.py",
+      "sha256": "a7a50b97c4be1b6e7954717ea2746e5505476024e8eff1a3a76e0e71010f5a25",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/evaluator_utils.py",
+      "sha256": "3c7a50c406d0870e63c45b81f4c70d720b34ee26f8307df222274342f4aae5ed",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/filters/__init__.py",
+      "sha256": "582f14f0271465f88c489e026f03a9dd9aefed96497cdc05be383bea3150718e",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/filters/decontamination.py",
+      "sha256": "96293cccad035c8df87ad3e783737e2147dd84147b7c3c2cd54c9ad095d3b751",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/filters/extraction.py",
+      "sha256": "6a546002386e2224825ddfd598a888e8db1efe12110ce0651f5e01a5965331f2",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/filters/selection.py",
+      "sha256": "d69213f8aaf44c8456e1fdaf174246447d0ed3cc43f0ec8b1c36b488bd78a4bb",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/filters/transformation.py",
+      "sha256": "1dbd75821c72c854aecc7535eef265ab2725f0fb083c9142d158efe8f9816d1d",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/loggers/__init__.py",
+      "sha256": "760f33107a996a38899cc978eeaf6bc14e328664abd108ac5c022d37f612771e",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/loggers/evaluation_tracker.py",
+      "sha256": "694b54306088f08057befc0ad74bbd81eb18b41702d8fdb479779b376cfacfd2",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/loggers/utils.py",
+      "sha256": "14f7f0db1b598801896902e9848710707eab59022d20a83cb56b8f74897a6709",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/loggers/wandb_logger.py",
+      "sha256": "04a2d8649a9888b34d8f66cd3cafdaa2b4e45433f1d0a08611ab23310a5066bc",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/logging_utils.py",
+      "sha256": "8539569af67fbea7bb50d0242d291c4b23401e83a0e8b917877f43a2d14cbdff",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/models/__init__.py",
+      "sha256": "be4167b933576e7b5ead7c5213729fbe71b59ab8a6eb93bbaec28c0c33db926f",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/models/mivllm.py",
+      "sha256": "8c7837a2309a26d5db7f9e34700687ad5f439ede31a975967898b35bfba70959",
+      "public_configuration_changes": true
+    },
+    {
+      "path": "lmms-eval/lmms_eval/models/mivllm_alpha.py",
+      "sha256": "ac42fec7acccc5424635d62e2feffb48ca0ab80cf3bfca9c9ec2f8ccdac399bf",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/models/mivllm_qwen.py",
+      "sha256": "dc3204353130f55dac9478d928afc3e1c342f0eca8819822a10db79d8f4e8251",
+      "public_configuration_changes": true
+    },
+    {
+      "path": "lmms-eval/lmms_eval/models/model_utils/qwen/qwen_generate_utils.py",
+      "sha256": "e3945773402ececbd86e0e7b60a11e15a092d756dd8ba4b086eab459ecbb777a",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/models/model_utils/qwen/vision_process.py",
+      "sha256": "95ed4718c7ad159c3e129e1c3146b226d0939b79d902c57f1c84b113f6c5b1c7",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/__init__.py",
+      "sha256": "1fa0f05ecbb5d8bea95c06dfca21b19c07fd5cf441cf1f7f51031cb185de3026",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/_task_utils/eval_utils.py",
+      "sha256": "3c287f4c38ea48cdfdebb2d8211dbc2160dd0c761f68fda35b8fc02440de4e6a",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/_task_utils/file_utils.py",
+      "sha256": "400dbdf3c92629f26ba87828b856cdd7db2414a987b595db0343e5cb00b6609e",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/_task_utils/gpt_eval_utils.py",
+      "sha256": "ddd9655dd6e5d145c2a05475cfbe144ff7b370db6df02509b33a3bb2abe2bdfb",
+      "public_configuration_changes": true
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/_task_utils/math_verify_utils.py",
+      "sha256": "236fb9667201317704f99d6eed98d5729cb00a8f172e3f8472c24bee6dd8548d",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/_task_utils/video_loader.py",
+      "sha256": "27117457992980da07a85e08b72d345b26cb0a98426a4bc402de36731ca4ee1d",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/_task_utils/vqa_eval_metric.py",
+      "sha256": "4e4154c6c7e4657e6c44aa08e184ce5ae0e872665744c6cb684cf645e4647ce0",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/chartqa/chartqa.yaml",
+      "sha256": "12f0a1329d31605b2e0e343a9e637d9962b45616de57318a5731467006f572d4",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/chartqa/chartqa_boxed_gpt.yaml",
+      "sha256": "40894c6f05804e4c7da16536de24d603ca2a23198bc003eebb9361b197f04b02",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/chartqa/chartqa_lite.yaml",
+      "sha256": "3b53300c7cc3c5bc3e38361b944422792cac5a7950384ec4c311138d59fdf04d",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/chartqa/upload_chartqa.py",
+      "sha256": "694c22d42172044df1c4f1ef1dd7950d65e0c16cacefe098c54abc6877140830",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/chartqa/utils.py",
+      "sha256": "02723dc5eda7067dbf0721b63edaf1ae5f8813b614bf2a1893a96c260e8f0295",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/conbench/conbench.yaml",
+      "sha256": "5d7513110d0973a19dcab9892206f142f6b231c2315f8603c5ef5a467ed9ebd1",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/conbench/conbench_boxed.yaml",
+      "sha256": "d376323c3b4242a297f31a952c510bfdfc01c6ef33b8084041d53532102fa3b3",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/conbench/utils.py",
+      "sha256": "993778eb5d20ffe2d7829601e0391bb21a90673e90ddd3614f500b11b8a939fe",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/dynamath/dynamath_test.yaml",
+      "sha256": "b2108e9fb565736b812ccf9ef9381a07c85548ddb3030e4396d741f8f948138a",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/dynamath/dynamath_test_boxed.yaml",
+      "sha256": "c53edaac240da1ef1f6bc21d7cb6bdbecfd880b8cd9bcff083a4cf3a30cd3f70",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/dynamath/dynamath_testall_boxed.yaml",
+      "sha256": "88dbffce86f53c5fb816129ca7a63fd187b6ec77787edc40d475347e339db349",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/dynamath/utils.py",
+      "sha256": "ef1cb566865b9973b529b58ac3b13385726cc9b77427f55ee4d8e83158929d5f",
+      "public_configuration_changes": true
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/infovqa/_default_template_infovqa_yaml",
+      "sha256": "f31020a63fb1387c597f77ffbee4ab69be434403f87633b6040e994510e7232d",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/infovqa/infovqa.yaml",
+      "sha256": "7f2fd3e5ae6aa44f90cd37d899e3f0cdcb294cd21ec86f1e308be4527555001a",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/infovqa/infovqa_test.yaml",
+      "sha256": "087b0ad2e6504f7df9ddccfdf1ec4e8f3b625c26c1457d762c2fa0b0377733c1",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/infovqa/infovqa_test_boxed.yaml",
+      "sha256": "c4d7fbe5585011f1ad37b48d3ca19a5280cf385f7d81f5ab6410349b83d414ec",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/infovqa/infovqa_val.yaml",
+      "sha256": "3c824c2bae21be46fd3357ee1bf585e3e690355f585c04a6f5d3d711c0073ca2",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/infovqa/infovqa_val_boxed_gpt.yaml",
+      "sha256": "810155aff0e84e7d16865ca5f284d96167eaebccc3439ae6433c3fc9ee65d9ac",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/infovqa/infovqa_val_lite.yaml",
+      "sha256": "31b54005296ceb6ce38dc494d31bfb499126e332deaad524983b9547612668e2",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/infovqa/utils.py",
+      "sha256": "e308e4a1386a98b1bee6d0b347acc50e7e46a97f360fe54540541ae2aebcbada",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/logicvista/logicvista_test.yaml",
+      "sha256": "d6027211864078d5c658ac7417ed604dacba4191afbe4f47ddc71fb6fd55ddbe",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/logicvista/logicvista_test_boxed.yaml",
+      "sha256": "139893877d7aee35463024554eb6395f77d176042b2f9564dd9d88c572d8df76",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/logicvista/utils.py",
+      "sha256": "933b6a51d9b87f84c8beb08d02fd1ba139d5d756268ec5d5f53cdc5f34d18b82",
+      "public_configuration_changes": true
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mathverse/mathverse.yaml",
+      "sha256": "e6d448a9c267fc5d077cc26e778bde3fb26f92b836bcd3b78429bea00cb02dee",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mathverse/mathverse_evals.py",
+      "sha256": "945d542ecd0757c45f3e84f5d9c848c5b3d609a48b4277b09b1b3be9df2d8586",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mathverse/mathverse_testmini.yaml",
+      "sha256": "b60666ee9afa71d7eb518bd4f12ee88c9dc5adca2cfa6bfdd8ebcf760b7f8371",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mathverse/mathverse_testmini_text.yaml",
+      "sha256": "0d3296ec320f2978b9f328988c7a97972a8529c950d3573da2438a2af751fbd3",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mathverse/mathverse_testmini_text_dominant.yaml",
+      "sha256": "2cb8aec3ef3594c30b5c0fa7e794331070920b3afaebf1d83b612ee19f52a54d",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mathverse/mathverse_testmini_text_lite.yaml",
+      "sha256": "3b9f4692fbcdcc8aba6f9d8288a0d8223b4282432e933323597470b8f1fb6bfa",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mathverse/mathverse_testmini_text_only.yaml",
+      "sha256": "19863fabecaba14589e89be163c62dbb4e90d0b76b573463e7bd7ca5c4d68043",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mathverse/mathverse_testmini_vision.yaml",
+      "sha256": "e4b580212fec8d2e9f7084d3d73daf356562d31ca0a44ec798ef840c5701d5ce",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mathverse/mathverse_testmini_vision_dominant.yaml",
+      "sha256": "779016a580ba7585a89375fe4708c6a62fc0167444c436198e7e1619ea389174",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mathverse/mathverse_testmini_vision_intensive.yaml",
+      "sha256": "400d52ebbb8128458b69f538807b1b3509ddd066a7b89f1b5c50e55d0fed3b81",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mathverse/mathverse_testmini_vision_only.yaml",
+      "sha256": "d48b81ec57dbaebd87c478b1958d78b5685b02a11324747d3b612d1ad5962a0d",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mathverse/mathverse_testmini_vision_only_boxed.yaml",
+      "sha256": "8a73e11cedc3bd28cf46806386ead792e77f805d3b7a5a627e09c942845b2138",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mathverse/utils.py",
+      "sha256": "fdaac8c694ff753ee91fb770c9559141bc149ca0caa1eaefcc2668f33411a4d1",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mathvision/eval_utils.py",
+      "sha256": "c1642191fed450006c8a7a85238265992da8c41f9bd168c36d9f09d507a5ee86",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mathvision/mathvision_reason_test.yaml",
+      "sha256": "9a0de51c03919200d92568dc08c681881fbd347e1c450b37a46dd7eaa01e2f93",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mathvision/mathvision_reason_testmini.yaml",
+      "sha256": "ef9670be69d2bbc58311bc0cb23e94d35fc6fe461dc7b7f86ffc0bb22b01ebb9",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mathvision/mathvision_test.yaml",
+      "sha256": "2526f5ca1b7a8584873e5f62c770473e93ce819db2d1ce0b2b197627f8f47741",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mathvision/mathvision_test_boxed.yaml",
+      "sha256": "3fb3cb9f3b9fdc56ae1cf643ec08422e4240798d906ebadbd3e27d3c7b2086d0",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mathvision/mathvision_testmini.yaml",
+      "sha256": "fac5b36cd3acca50ac9ec04701e3242021fc9832df785432638a1b2487b058e9",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mathvision/mathvision_testmini_boxed.yaml",
+      "sha256": "e0d4d316015be22601be64e98f7fcdce13ba47a516194da2cbe75b8516145a1a",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mathvision/utils.py",
+      "sha256": "cc444619d67d9cb0ea6f279a4c7732cdf9cc07c44ad6e1a8533531eaa8f80c49",
+      "public_configuration_changes": true
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mathvista/mathvista.yaml",
+      "sha256": "f762d2892a268381677ce63cc1383f412189141dd0398a258fde5e10d9cc5053",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mathvista/mathvista_evals.py",
+      "sha256": "912020e7523f3a17cbcd8758c658bf954187668126f5f77f6d0de1f10724e53a",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mathvista/mathvista_test.yaml",
+      "sha256": "7da01af9ede8602c15b354e8eaf436371c018a8ef6fa432f213d8c48f66e10a6",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mathvista/mathvista_testmini.yaml",
+      "sha256": "567226c43fdf3c90496da7ddf49a2e7697d28fbf65ec9b245465e88a0c3373fb",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mathvista/mathvista_testmini_boxed.yaml",
+      "sha256": "81200acd20236474bae58c69792d661d8452a9c59f4a1635453601189a4cc659",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mathvista/mathvista_testmini_cot.yaml",
+      "sha256": "4750b5d7a46f0e971ed6a56644cb913469925bddc77b9762b7b013c307411708",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mathvista/mathvista_testmini_format.yaml",
+      "sha256": "89e5b85c1c7af04d488ac23502fccc38e42ca81ef8c26560ca935de66e867e97",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mathvista/mathvista_testmini_solution.yaml",
+      "sha256": "341c0b832ea25e9556c5c8b5d9a4b21f47f3a7d92343fc8eaf6225c0ad5d9633",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mathvista/utils.py",
+      "sha256": "10ef5146122b98582383662b4c478fb922d494f956381d66d7d9c00a88db2c2b",
+      "public_configuration_changes": true
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mmmu_pro/_default_template_yaml",
+      "sha256": "0458b3590baae832c74471b1ddf55735c9f22891d9b03194ac3c740ddb16e53e",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mmmu_pro/mmmu_pro.yaml",
+      "sha256": "39add79b24970aa01af88edba496e4c568d3a8f77e8240b0e6d5c51455ef0b28",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mmmu_pro/mmmu_pro_boxed.yaml",
+      "sha256": "7f4be536a9c126b92fb540a8bd9eb19f762e5873cd3ab39ddf5b7c92a1994445",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mmmu_pro/mmmu_pro_composite.yaml",
+      "sha256": "60a5fea90c37701cbb2a144d32eece829fc7ad4fa8f0c93d66b9c4e67869087a",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mmmu_pro/mmmu_pro_composite_cot.yaml",
+      "sha256": "d93245c1a9488635cd37b53354807a75b514b10f3714c0fcf7bd51479681f824",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mmmu_pro/mmmu_pro_cot.yaml",
+      "sha256": "dd3f3de2dec47de736e46445008dcd235732ba2cc887d9dbe6820a666e2f1d2c",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mmmu_pro/mmmu_pro_standard.yaml",
+      "sha256": "8a161eaa74fd24dcaba15c6c26d8006d9fb2216d6ee0a273ba205ad30e3a5289",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mmmu_pro/mmmu_pro_standard_boxed.yaml",
+      "sha256": "f72b7330f8f63f1fc9a35f3b16faba7052de20f805adb063fddf0ed6fc0d72ba",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mmmu_pro/mmmu_pro_standard_cot.yaml",
+      "sha256": "fe6ead03e8c0f38216fda9dc450e741a1e7ed843caac3dc9614733e7e6559d75",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mmmu_pro/mmmu_pro_vision.yaml",
+      "sha256": "4f78b3cc3ebecb9088a940c7a52a9dd48ada97d41b847acb3e4e2e842b427a45",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mmmu_pro/mmmu_pro_vision_boxed.yaml",
+      "sha256": "a3d49a142d6aa7d9b9f6b951e8c85f8ff581f96af1f9a66970a97f36890f2069",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mmmu_pro/mmmu_pro_vision_cot.yaml",
+      "sha256": "4b7f716a418f00f0a5d5e383da4a423469725e69511abbed6807fa2e6516f6a6",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/mmmu_pro/utils.py",
+      "sha256": "f31ccdedca4ba58f4a620322ead5a8be215c180fdf3c2ced61df54f8bc553a04",
+      "public_configuration_changes": true
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/olympiadbench/cn_utils.py",
+      "sha256": "2113446f2dc4a4963f85cdf646067d2c255c605a9f1ea4cf5c47da49dab1b9a6",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/olympiadbench/en_utils.py",
+      "sha256": "d06fe65ca62d6cd734cecb71548b3513223031403cca5e7356f60f448b77aa1f",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/olympiadbench/olympiadbench.yaml",
+      "sha256": "b6f51f06f36c47e9197361d9169885ada895d4575a96cf87daafaf22ea88a365",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/olympiadbench/olympiadbench_evals.py",
+      "sha256": "34c737d0f98d6cae76bb6c897d37700033a33901223f9050ec71b906737fb12d",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/olympiadbench/olympiadbench_test_cn.yaml",
+      "sha256": "155a9b8bf1eb3747fbde103da5888f45b37749fb17766e4762ad74e1bdbf62c7",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/olympiadbench/olympiadbench_test_en.yaml",
+      "sha256": "39928274e9c9c397eaa0d2e3092c1557b58cff3493ed0c01b0165e8358b3e94f",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/olympiadbench_official/en_utils.py",
+      "sha256": "24d1ae196e315b4391496c1c8edd3196029fa3520eb52bd8aace164bf193ae91",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/olympiadbench_official/olympiadbench_all_boxed.yaml",
+      "sha256": "5c6d73035c73a370bc271fea45ee86de8f97200069b0dabc59fe446c18234ef9",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/olympiadbench_official/olympiadbench_boxed.yaml",
+      "sha256": "e2149789a1e3cd85fa691eefeb42816d5e931958a93089b902058f33738b991c",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/olympiadbench_official/olympiadbench_evals.py",
+      "sha256": "1a834692042229b0b9aa69c50699ab07c7687d3244b7fb96af17c2d4e511cafe",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/olympiadbench_official/olympiadbench_image_math_en.yaml",
+      "sha256": "f359fb7becac677874e9eaf0977efe9b9c439b596fade458c01bf8e861b6cc80",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/olympiadbench_official/olympiadbench_image_math_zh.yaml",
+      "sha256": "6352c7e6d2d56872c1376d9b88c5d54f3763d471819fd29dbc4ef957db0f79f2",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/olympiadbench_official/olympiadbench_image_physics_en.yaml",
+      "sha256": "0fa6c492f76ba772566c6d5e892efcc10057dcf3e9994168e814addd3b64c3b8",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/olympiadbench_official/olympiadbench_image_physics_zh.yaml",
+      "sha256": "dca464315f99b252c75fa01e77ccab6d60006eee055851f3e5a32a5306b325de",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/olympiadbench_official/olympiadbench_math_en.yaml",
+      "sha256": "755b7fd529736adf268e8d42fb6ff8af6bd3dac76cee303001ab350274c1ccc9",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/olympiadbench_official/olympiadbench_math_en_no_proof.yaml",
+      "sha256": "57aa842fde860a8726da47322707381753054f025c78c16377b6fe4483a90b6f",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/olympiadbench_official/olympiadbench_math_zh.yaml",
+      "sha256": "4840f56d01187032dd2fb5fc7ca888b48764459bcb6af340b17eaab514cfdba6",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/olympiadbench_official/olympiadbench_math_zh_no_proof.yaml",
+      "sha256": "b3bd53ee71bddfb15070baf71aabb89dd97328637de51653678ca77f49a4217e",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/olympiadbench_official/olympiadbench_official.yaml",
+      "sha256": "a9b6218b77d950b754007f25f5e252707910fb9da133660a7adc3860f2f615f2",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/olympiadbench_official/olympiadbench_official_en.yaml",
+      "sha256": "64a76290e862209922609a1cbcd50b3f998f69199c365ca12d4af9d3b73a760b",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/olympiadbench_official/olympiadbench_official_en_no_proof.yaml",
+      "sha256": "546f4c95be4e0369f660f19dba5fb844208df886d0c1d2a8e699aef8c16333f6",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/olympiadbench_official/olympiadbench_official_no_proof.yaml",
+      "sha256": "aab4e5681aaac8c8e48fad520ade4780f2ffc8087d50596ff52814731433a7ff",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/olympiadbench_official/olympiadbench_official_zh.yaml",
+      "sha256": "f899963eb75f25c5d7be8b024d159e71acd0d320c0a84ce0c87013d81a39d78b",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/olympiadbench_official/olympiadbench_official_zh_no_proof.yaml",
+      "sha256": "8a8532ed562c3018fb6a339df65d6a5ada43c2b2cb0d8a7bd097ac76e2e7a573",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/olympiadbench_official/olympiadbench_physics_en.yaml",
+      "sha256": "2b83bd508469e1cfd790356b99ba827547550f04bfd589157d682bba44a5d8f4",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/olympiadbench_official/olympiadbench_physics_en_no_proof.yaml",
+      "sha256": "e5a73c123a328845b6ed9e7a943e2cb3879de991a4f50b849c129d4f91f09a57",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/olympiadbench_official/olympiadbench_physics_zh.yaml",
+      "sha256": "234245e65df32730e4ff25dc0b45261e0abb39930b91d6e988b563c58d4d74ea",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/olympiadbench_official/olympiadbench_physics_zh_no_proof.yaml",
+      "sha256": "e874a6cc702c186626334aacc2af1bb832bafaff9786070579943c952fa489fd",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/olympiadbench_official/utils.py",
+      "sha256": "7e3f7ae4d79de5e563285234ce418c86c6d7bcfb1fee3a5d6525f63047b1dbc8",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/olympiadbench_official/zh_utils.py",
+      "sha256": "b6b8707aa42e50c0efdfed3e4c3e6193f28aa81a59e3972242f9ad70f482e1f1",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/screenspot/README.md",
+      "sha256": "f118d39bf4c374430e3d025176b6f003d4187f7c289f016533781830a992d1d0",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/screenspot/_default_template_rec_yaml",
+      "sha256": "886461356d0e6c4f382c15674b30c382e75fc2d5d86e14cdae1e3e317601347d",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/screenspot/_default_template_reg_yaml",
+      "sha256": "4372f36c484da4f61e3cd1891fd35432f06df46c43dd46df46a086e188a702a6",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/screenspot/_screenspot.yaml",
+      "sha256": "841123750c0d269bf4ddbc52377fb6c53b6fd29aa64e906639689fee51b586ac",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/screenspot/screenspot_rec_test.yaml",
+      "sha256": "922517ad5f19baf756e00c954ed022c4e94e682a5b30b1851230571f6411135e",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/screenspot/screenspot_rec_test_mimo.yaml",
+      "sha256": "b8d4496695627c197d347a0804fd85ef10e5fd86f67e46ad7835e975635841ee",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/screenspot/screenspot_reg_test.yaml",
+      "sha256": "aff4bf13dec2d6d9e97f2a546ef808a629ba1bfc46f10fc45007888aa90b94cb",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/screenspot/utils.py",
+      "sha256": "8a6b4d57bacd5dd7452d507bff9e244497fc8209c5d4234492c94d5eac866d36",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/screenspot/utils_rec.py",
+      "sha256": "894b6666095a828b38ecb5284b2e567c45d33596adc2df79b277cebd43f94937",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/seedbench/ko_utils.py",
+      "sha256": "286717698d9932caeb05d079d3d0cc32da5aba5a1cd45246ddc397d3b7537f8c",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/seedbench/seedbench.yaml",
+      "sha256": "4d746a1fcf948ae3e4a9be58592c8d61a7883e372d58584b24d82e96926aabce",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/seedbench/seedbench_boxed.yaml",
+      "sha256": "2bfb41854b0ddacfd72e797a66cd3260022ebf41b7bb56db935014b45bcde80c",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/seedbench/seedbench_ko.yaml",
+      "sha256": "0a02943eb86685b6a4f4bd3141f9437ff14c7acfb1e7026237daebaae5a56aab",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/seedbench/seedbench_lite.yaml",
+      "sha256": "4de284fcc45bb3af628ee284c8ca5b549949b3b1ae0b619504803c0aa1d4a05f",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/seedbench/seedbench_ppl.yaml",
+      "sha256": "16ba5a033add73936d23704ffd421f8f88db37857af3009bb299749c0c39e704",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/seedbench/utils.py",
+      "sha256": "70f854f28ea71d774a169d4693f7bfe5670417a010d7b357ed74769b08244666",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/wemath/eval_utils.py",
+      "sha256": "822acb73aa3d3cf8e8789c3cc6d266e669ac8842266ff9535e2f92e374aa0a3f",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/wemath/utils.py",
+      "sha256": "e22c98bd648caab09f7d9d30eb57553ab230246da03001051e535027b52cee51",
+      "public_configuration_changes": true
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/wemath/wemath_testmini.yaml",
+      "sha256": "19b42ea3b26515200863115f28de07c10841b37be0d6c747da29749293e16858",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/tasks/wemath/wemath_testmini_boxed.yaml",
+      "sha256": "8a29e0740131c84060f8a2ea9a3d3ad4be86ac5bafd11c2484f19b3b61021327",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/lmms_eval/utils.py",
+      "sha256": "69ced5ef81239fda327104fcc53d087868de5bfedfde72814f881d5d13184584",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/mimovl_docs/batch.sh",
+      "sha256": "f5468495d41a50e42fef9ba7f79565776ccdb1fb2cc5af03780d1a2285818a0e",
+      "public_configuration_changes": true
+    },
+    {
+      "path": "lmms-eval/mimovl_docs/batch2.sh",
+      "sha256": "a6fa6d679d7c00bdf06f7049b6f04a02ff017e263741d5d17178a2bef5726d87",
+      "public_configuration_changes": true
+    },
+    {
+      "path": "lmms-eval/mimovl_docs/eval_mimo_vl.sh",
+      "sha256": "3b7f3e8b523a61702865ff742305f0dff6b472211cc2dde8e44ed0c4183aecb2",
+      "public_configuration_changes": true
+    },
+    {
+      "path": "lmms-eval/mimovl_docs/eval_mimo_vl_alpha.sh",
+      "sha256": "8efebeebb6d059c5ad60f459389f493bed8782833e860ec562055d62d866420d",
+      "public_configuration_changes": true
+    },
+    {
+      "path": "lmms-eval/mimovl_docs/eval_mimo_vl_chainv.sh",
+      "sha256": "d63e1f4bdc408d1513c12664d7e53f19e6f86ea733bea6d82b3cd0d413df4c1a",
+      "public_configuration_changes": true
+    },
+    {
+      "path": "lmms-eval/mimovl_docs/eval_mimo_vl_cod.sh",
+      "sha256": "4b33d7112639a8bc004b0c0671c8a300269be800d839d004be89e67f1542941f",
+      "public_configuration_changes": true
+    },
+    {
+      "path": "lmms-eval/mimovl_docs/eval_qwen.sh",
+      "sha256": "5adf7c81b28e2b6e4fbdff43fc2514253ef92498b2155a7950ac53097d933807",
+      "public_configuration_changes": true
+    },
+    {
+      "path": "lmms-eval/mimovl_docs/eval_qwen8b.sh",
+      "sha256": "28ac8bb56f3f0fba340a0c61fb4ea070d298852e2db853c4b91a0ac7ce7906ab",
+      "public_configuration_changes": true
+    },
+    {
+      "path": "lmms-eval/mimovl_docs/general.sh",
+      "sha256": "50a478978bdec67cd4969eeb21ed3a7096609b3929e5c0122a1543222bc80333",
+      "public_configuration_changes": true
+    },
+    {
+      "path": "lmms-eval/mimovl_docs/general2.sh",
+      "sha256": "69a89c24a0095d8c6d4dbebd9c7f6431ed7c624ae6dab42f37cfcbaaf08b5eec",
+      "public_configuration_changes": true
+    },
+    {
+      "path": "lmms-eval/mimovl_docs/tasks.md",
+      "sha256": "d4a7ff53c4e44bc83c31322f758167006b444fc511e7b31b31b155da608ad8a9",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/pyproject.toml",
+      "sha256": "482fa25b28146a753b94ccec5ad24b9c957aa26b0846e20799ff1c0c26e77a77",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/requirements.txt",
+      "sha256": "88bb9bdbb242124c52e0b9b44e5d1f2f6df09d47a8d0a12e3633e38a7fcd0a3c",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "lmms-eval/setup.py",
+      "sha256": "bfda495e3d7723ed8eafb5743bbfb031cb3388ce5782b93f38f5d9b6e1ba89ec",
+      "public_configuration_changes": false
+    },
+    {
+      "path": "tools/par2images.py",
+      "sha256": "22b228c7869467a7e20a24306ee5003f59e586b011b8787613618a69555088cb",
+      "public_configuration_changes": true
+    },
+    {
+      "path": "tools/OCR.py",
+      "sha256": "217e7b76a53046c95d126c54bc591dffa84b67c43c0736f252cc7c8b3417f9a3",
+      "public_configuration_changes": true
+    },
+    {
+      "path": "tools/ID.py",
+      "sha256": "9e2a79ef7ed0e8d71b3ff9e1ac6e519f56e672a129417ce1c6846269cfe47741",
+      "public_configuration_changes": true
+    },
+    {
+      "path": "tools/compare.py",
+      "sha256": "daa0de901e7d6502ec823f68fee83cee96f0b23e43f114dd1f0c65edb7c1d05d",
+      "public_configuration_changes": true
+    },
+    {
+      "path": "tools/plot_attention.py",
+      "sha256": "d452678f09a536514304730b94cdb91914b2c42ff9283343eedaa43036b71430",
+      "public_configuration_changes": true
+    }
+  ]
+}

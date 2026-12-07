@@ -1,0 +1,9 @@
+group: mathverse_testmini_text
+task:
+  - mathverse_testmini_text_lite
+  - mathverse_testmini_text_dominant
+  - mathverse_testmini_text_only
+metadata:
+  version: 0.0
+  trunk_response: 30
+  quick_match: false
