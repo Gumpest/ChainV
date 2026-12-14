@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChainV — Think Less, See More: Dynamic Visual Hints for Efficient Multimodal Reasoning</title>
+  <meta name="description" content="ChainV: A training-free multimodal reasoning framework that dynamically injects atomic visual hints and reliability cues into slow thinking, making MLLMs think faster and answer better." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111622'/%3E%3Cpolygon points='16,6 26,24 6,24' fill='none' stroke='%2323A87E' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cline x1='9' y1='17' x2='23' y2='17' stroke='%23E55A47' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='6' r='2' fill='%2323A87E'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Navigation (No BibTeX, No Models) -->
+  <header class="site-nav" id="top">
+    <div class="nav-inner">
+      <a href="#top" class="brand" aria-label="ChainV Home">
+        <svg class="brand-icon" viewBox="0 0 28 28" aria-hidden="true">
+          <rect width="28" height="28" rx="7" fill="#131926"/>
+          <polygon points="14,5 23,21 5,21" fill="none" stroke="#24B084" stroke-width="2" stroke-linejoin="round"/>
+          <line x1="8" y1="15.5" x2="20" y2="15.5" stroke="#E55B48" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">ChainV</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#overview">Overview</a>
+        <a href="#method">Method</a>
+        <a href="#demo">Interactive Demo</a>
+        <a href="#results">Results</a>
+        <a href="#analysis">Analysis</a>
+        <a href="#cases">Case Study</a>
+        <a href="https://github.com/Gumpest/ChainV" target="_blank" rel="noopener noreferrer" class="nav-code-pill">Code ↗</a>
+      </nav>
+      <button class="nav-menu-btn" id="navMenuBtn" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#overview">Overview</a>
+      <a href="#method">Method</a>
+      <a href="#demo">Interactive Demo</a>
+      <a href="#results">Results</a>
+      <a href="#analysis">Analysis</a>
+      <a href="#cases">Case Study</a>
+      <a href="https://github.com/Gumpest/ChainV" target="_blank" rel="noopener noreferrer">Code (GitHub) ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="pulse-dot"></span>
+            <span>Training-Free · Plug-and-Play Inference Acceleration</span>
+          </div>
+          <h1 class="hero-title">
+            <span class="title-kicker">Think Less, See More</span>
+            Dynamic Visual Hints for Efficient Multimodal Reasoning
+          </h1>
+
+          <div class="authors">
+            <span>Yuan Zhang<sup>1</sup></span>,
+            <span>Qizhe Zhang<sup>1</sup></span>,
+            <span>Ming Lu<sup>1</sup></span>,
+            <span>Shanghang Zhang<sup>1*</sup></span>
+          </div>
+          <p class="affiliation">
+            <sup>1</sup>State Key Laboratory of Multimedia Information Processing, School of Computer Science, Peking University
+          </p>
+
+          <!-- Action Buttons: Strictly Code + Interactive Demo + Results (No BibTeX, No Models) -->
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/Gumpest/ChainV" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05a9.35 9.35 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+              <span>Code (GitHub)</span>
+            </a>
+            <a class="btn btn-secondary" href="#demo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><polygon points="12 2 22 19 2 19"/><line x1="7" y1="13" x2="17" y2="13"/></svg>
+              <span>Interactive Demo</span>
+            </a>
+            <a class="btn btn-secondary" href="#results">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              <span>12 Benchmarks</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Interactive Trace Preview Card -->
+        <div class="hero-card">
+          <div class="hero-card-top">
+            <span class="card-tag">Qwen3-VL-Thinking 2B · MathVista</span>
+            <div class="mode-switch" id="heroModeSwitch" role="tablist">
+              <button type="button" class="mode-btn" data-mode="base">Default CoT</button>
+              <button type="button" class="mode-btn active" data-mode="chainv">ChainV (Ours)</button>
+            </div>
+          </div>
+
+          <div class="trace-box" id="heroTraceBox">
+            <!-- Populated by app.js -->
+          </div>
+
+          <div class="hero-metrics-mini" id="heroMiniStats">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Key Headline KPIs -->
+      <div class="container">
+        <div class="kpi-strip">
+          <div class="kpi-card">
+            <div class="kpi-val val-coral">+3.8 pts</div>
+            <div class="kpi-label">MathVista accuracy gain on Qwen3-VL 2B (+2.0 ~ 3.5 avg across 4 models)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val val-emerald">−42.9%</div>
+            <div class="kpi-label">Inference latency reduction on MathVista (30% ~ 34% avg speedup)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val val-blue">−28.7%</div>
+            <div class="kpi-label">Output tokens saved while cutting redundant <code class="mono">&lt;wait&gt;</code> loops (11.7 → 6.9)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val val-amber">0 Training</div>
+            <div class="kpi-label">Plug-and-play across 4 MLLMs &amp; 12 benchmarks with 15.7% lower TFLOPs</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OVERVIEW & CORE INSIGHT -->
+    <section class="section" id="overview">
+      <div class="container">
+        <!-- Core Insight Banner -->
+        <div class="insight-banner">
+          <div class="insight-eyebrow">Key Diagnosis</div>
+          <blockquote>
+            “Qwen3-VL 2B produces an average of <strong>11.7 <code>&lt;wait&gt;</code> pauses</strong> per MathVista question, yet <strong>none</strong> introduce new visual evidence. <strong>The model is not lacking reasoning time: it is lacking grounded visual guidance during reasoning.</strong>”
+          </blockquote>
+        </div>
+
+        <div class="overview-grid">
+          <div class="abstract-card">
+            <h2>Abstract</h2>
+            <p>
+              Multimodal reasoning models often generate unnecessarily lengthy reasoning chains, repeatedly reflecting on intermediate conclusions without revisiting relevant visual regions. Existing training-free chain-of-thought (CoT) compression methods predominantly operate in the textual domain, overlooking the potential of visual evidence to reduce reasoning redundancy.
+            </p>
+            <p>
+              We propose <strong>ChainV</strong>, a training-free, plug-and-play framework that intervenes precisely at <code>&lt;wait&gt;</code> pauses to dynamically inject grounded visual hints into thinking. ChainV first selects coarse visual patches via cross-attention from the recent reasoning step, refines them into the most representative <strong>atomic geometric hint</strong> (<code>&lt;line&gt;</code>, <code>&lt;triangle&gt;</code>, or <code>&lt;box&gt;</code>) balancing attention coverage and compactness, and evaluates hint reliability via pairwise Pearson attention consistency.
+            </p>
+            <p>
+              Finally, pixel coordinates and qualitative reliability cues (<code>high / medium / low</code>) are injected through a <strong>Bernoulli stochastic scheduler</strong>, shifting the accuracy–latency Pareto frontier upward and leftward across four models and twelve benchmarks.
+            </p>
+          </div>
+
+          <div class="teaser-card">
+            <div class="fig-shell">
+              <img src="assets/figures/fig1_teaser.png" alt="Figure 1: MathVista output tokens, latency, and accuracy gains with ChainV on Qwen3-VL 2B" class="zoomable" data-caption="Figure 1 — ChainV on MathVista (Qwen3-VL 2B): −28.7% output tokens (989 → 705), fewer <wait> pauses (11.7 → 6.9), −42.9% inference latency (2.8s → 1.6s), and +3.8% accuracy (73.1% → 76.9%)." />
+            </div>
+            <p class="fig-cap"><strong>Figure 1.</strong> Shorter reasoning chains, 42.9% lower latency, and +3.8 higher accuracy on MathVista (Qwen3-VL 2B). Click figure to zoom.</p>
+          </div>
+        </div>
+
+        <!-- 3 Core Contributions -->
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <span class="pillar-num mono">01</span>
+            <h3>Coarse-to-Fine Atomic Visual Hints</h3>
+            <p>Localizes top-<em>k</em> reasoning-aligned patches on an OCR visual assistant and decomposes them into crisp geometric primitives (<code>&lt;line&gt;</code>, <code>&lt;triangle&gt;</code>, <code>&lt;box&gt;</code>) via a coverage–compactness objective.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-num mono">02</span>
+            <h3>Consistency-Based Reliability Scoring</h3>
+            <p>Measures pairwise Pearson correlation of pixel-level attention across answer tokens and communicates ordinal confidence (<code>high</code>, <code>medium</code>, <code>low</code>) so the MLLM adapts its reflection depth.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-num mono">03</span>
+            <h3>Bernoulli Fast-to-Slow Scheduler</h3>
+            <p>Probabilistically triggers visual hint injection at <code>&lt;wait&gt;</code> pauses via linear annealing <code>p_inject(t)</code> — anchoring early reasoning aggressively and tapering off smoothly.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- METHOD PIPELINE -->
+    <section class="section section-tinted" id="method">
+      <div class="container">
+        <div class="section-head">
+          <h2>How ChainV Works</h2>
+          <p>Four lightweight, training-free stages executed on-the-fly during slow-thinking inference — requiring zero fine-tuning or architecture changes.</p>
+        </div>
+
+        <!-- Full Figure 2 Pipeline -->
+        <div class="pipeline-fig-card">
+          <img src="assets/figures/fig2_pipeline.png" alt="Figure 2: The inference pipeline of ChainV" class="zoomable" data-caption="Figure 2 — Complete inference pipeline of ChainV: (a) multimodal reasoning with two visual hint insertions, (b) visual patch selection via cross-attention, (c) atomic visual hint selection, and (d) consistency-based reliability scoring." />
+          <p class="fig-cap"><strong>Figure 2.</strong> Complete inference pipeline of ChainV. Click any stage below to inspect exact equations and design choices.</p>
+        </div>
+
+        <!-- Interactive 4-Stage Method Explorer -->
+        <div class="stages-nav" id="stagesNav" role="tablist">
+          <button type="button" class="stage-tab active" data-stage="0"><span>1</span> Visual Patch Selection</button>
+          <button type="button" class="stage-tab" data-stage="1"><span>2</span> Atomic Hint Primitives</button>
+          <button type="button" class="stage-tab" data-stage="2"><span>3</span> Reliability Scoring</button>
+          <button type="button" class="stage-tab" data-stage="3"><span>4</span> Bernoulli Injection</button>
+        </div>
+
+        <div class="stage-detail-card" id="stageDetailCard">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE DEMO PLAYGROUND -->
+    <section class="section" id="demo">
+      <div class="container">
+        <div class="section-head">
+          <h2>Interactive ChainV Playground</h2>
+          <p>Explore how the coverage–compactness objective selects geometric primitives and how Bernoulli annealing schedules visual hints across reasoning tokens.</p>
+        </div>
+
+        <div class="demo-grid">
+          <!-- Demo A: Atomic Visual Hint Selector -->
+          <div class="demo-card">
+            <div class="demo-card-head">
+              <div>
+                <h3>Atomic Visual Hint Selector</h3>
+                <span class="demo-sub mono">J(R) = |M_R| · (ā_R − λ / |Ω|)</span>
+              </div>
+              <div class="primitive-pills" id="primitivePills">
+                <button type="button" class="prim-btn active" data-prim="auto">Auto Best</button>
+                <button type="button" class="prim-btn" data-prim="line">Line</button>
+                <button type="button" class="prim-btn" data-prim="triangle">Triangle</button>
+                <button type="button" class="prim-btn" data-prim="box">Box</button>
+              </div>
+            </div>
+
+            <div class="geo-stage" id="geoStage">
+              <!-- Interactive SVG geometry diagram rendered by app.js -->
+            </div>
+
+            <label class="slider-control">
+              <span>Compactness weight <strong class="mono">λ</strong></span>
+              <input type="range" id="lambdaSlider" min="0" max="2.0" step="0.1" value="1.0" />
+              <span class="mono slider-read" id="lambdaVal">1.0</span>
+            </label>
+
+            <div class="score-bars" id="primScoreBars">
+              <!-- Live J(R) bars rendered by app.js -->
+            </div>
+
+            <div class="injected-prompt" id="injectedPrompt">
+              <!-- Live structured hint string -->
+            </div>
+          </div>
+
+          <!-- Demo B: Bernoulli Fast-to-Slow Scheduler -->
+          <div class="demo-card">
+            <div class="demo-card-head">
+              <div>
+                <h3>Bernoulli Stochastic Scheduler</h3>
+                <span class="demo-sub mono">p_inject(t) = p_max − ((p_max − p_min) / T) · t</span>
+              </div>
+              <button type="button" class="btn-mini" id="resimBtn">Simulate &lt;wait&gt; Trace</button>
+            </div>
+
+            <p class="demo-desc">
+              At each <code>&lt;wait&gt;</code> pause, ChainV draws from <code>Bernoulli(p_inject(t))</code>. High early probability anchors the trajectory quickly; linear decay prevents over-interrupting late steps.
+            </p>
+
+            <div class="sched-svg-wrap" id="schedSvgWrap">
+              <!-- Live SVG schedule + simulated wait draws -->
+            </div>
+
+            <div class="sched-sliders">
+              <label class="slider-control">
+                <span>Initial prob <strong class="mono">p_max</strong></span>
+                <input type="range" id="pMaxSlider" min="0.3" max="1.0" step="0.05" value="0.85" />
+                <span class="mono slider-read" id="pMaxVal">0.85</span>
+              </label>
+              <label class="slider-control">
+                <span>Final prob <strong class="mono">p_min</strong></span>
+                <input type="range" id="pMinSlider" min="0.0" max="0.5" step="0.05" value="0.15" />
+                <span class="mono slider-read" id="pMinVal">0.15</span>
+              </label>
+            </div>
+
+            <div class="sched-summary" id="schedSummary"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN EXPERIMENTAL RESULTS -->
+    <section class="section section-tinted" id="results">
+      <div class="container">
+        <div class="section-head">
+          <h2>Experimental Results (12 Benchmarks · 4 Models)</h2>
+          <p>ChainV delivers a consistent Pareto improvement — simultaneously boosting accuracy and cutting inference latency by 30%–34% across mathematical, logical, scientific, OCR, and GUI benchmarks.</p>
+        </div>
+
+        <!-- Pareto Frontier Panel -->
+        <div class="pareto-card">
+          <div class="pareto-head">
+            <div>
+              <h3>Accuracy–Latency Pareto Shift Across Four MLLMs</h3>
+              <span class="demo-sub">Up-and-left indicates higher accuracy and lower inference time (seconds/sample)</span>
+            </div>
+            <div class="pareto-legend">
+              <span class="leg-item"><i class="dot d-chainv"></i>ChainV (Ours)</span>
+              <span class="leg-item"><i class="dot d-alpha"></i>Alpha-1</span>
+              <span class="leg-item"><i class="dot d-cod"></i>CoD</span>
+              <span class="leg-item"><i class="dot d-nothink"></i>No Think</span>
+              <span class="leg-item"><i class="dot d-base"></i>Base</span>
+            </div>
+          </div>
+          <div class="pareto-grid" id="paretoGrid">
+            <!-- 4 interactive SVG Pareto scatter plots -->
+          </div>
+          <div class="pareto-footer">
+            <button type="button" class="btn-mini" id="toggleFig4Btn">View Paper Fig. 4</button>
+          </div>
+          <div id="fig4Drawer" class="fig-shell" style="margin-top:14px;" hidden>
+            <img src="assets/figures/fig4_pareto.png" alt="Figure 4: Accuracy-Latency trade-off across 4 multimodal reasoning models" class="zoomable" data-caption="Figure 4 — Accuracy–latency Pareto frontier across MiMo-VL-RL 7B, Keye-VL-Thinking 8B, Qwen3-VL-Thinking 2B, and Qwen3-VL-Thinking 8B." />
+          </div>
+        </div>
+
+        <!-- Tables 1 & 2 Switcher -->
+        <div class="table-block">
+          <div class="table-toolbar">
+            <div class="seg-tabs" id="tableSuiteTabs" role="tablist">
+              <button type="button" class="seg-btn active" data-suite="reasoning">Reasoning Benchmarks (Table 1)</button>
+              <button type="button" class="seg-btn" data-suite="general">General Multimodal (Table 2)</button>
+            </div>
+            <div class="model-pills" id="modelPills">
+              <button type="button" class="pill active" data-model="mimo7b">MiMo-VL-RL 7B</button>
+              <button type="button" class="pill" data-model="keye8b">Keye-VL 8B</button>
+              <button type="button" class="pill" data-model="qwen2b">Qwen3-VL 2B</button>
+              <button type="button" class="pill" data-model="qwen8b">Qwen3-VL 8B</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table" id="mainBenchTable"></table>
+          </div>
+          <p class="table-note" id="mainTableNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- IN-DEPTH ANALYSIS & ABLATIONS -->
+    <section class="section" id="analysis">
+      <div class="container">
+        <div class="section-head">
+          <h2>In-Depth Analysis &amp; Ablations</h2>
+          <p>Dissecting every design choice on MiMo-VL-RL 7B: Reasoning Efficiency–Performance (REP), token/TFLOPs savings, component ablations, spatial grounding verification, and 5-seed stochastic stability.</p>
+        </div>
+
+        <div class="analysis-tabs" id="analysisTabs" role="tablist">
+          <button type="button" class="a-tab active" data-tab="efficiency">REP &amp; &lt;wait&gt; Reduction</button>
+          <button type="button" class="a-tab" data-tab="components">Component Ablation</button>
+          <button type="button" class="a-tab" data-tab="grounding">Spatial Grounding &amp; Words</button>
+          <button type="button" class="a-tab" data-tab="hyper">Hyperparameters (k, λ)</button>
+          <button type="button" class="a-tab" data-tab="stability">Multi-Seed Stability</button>
+        </div>
+
+        <!-- Tab 1: Efficiency, REP & Wait Reduction -->
+        <div class="a-panel active" id="panel-efficiency">
+          <div class="two-col">
+            <div class="panel-card">
+              <div class="panel-top-row">
+                <h3>Reasoning Efficiency–Performance (REP)</h3>
+                <span class="chip-coral">Highest on 6 / 6 benchmarks</span>
+              </div>
+              <p class="panel-desc">REP measures accuracy gain normalized by output token budget (Fig. 3). ChainV surpasses CoD by +19.04 on MathVista and Alpha-1 by +24.43 on WeMath.</p>
+              <div id="repChartWrap" class="svg-wrap"></div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-top-row">
+                <h3>Output &amp; <code>&lt;wait&gt;</code> Token Reduction</h3>
+                <span class="chip-emerald">−15.7% TFLOPs (19.08 → 16.09)</span>
+              </div>
+              <p class="panel-desc">Average output tokens and <code>&lt;wait&gt;</code> count on MiMo-VL-RL 7B (Table 4). Visual grounding cuts reflection loops by up to 42%.</p>
+              <div class="table-wrap compact">
+                <table class="data-table compact-tbl" id="waitTable"></table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Component Ablation (Table 3) -->
+        <div class="a-panel" id="panel-components">
+          <div class="panel-card">
+            <div class="panel-top-row">
+              <h3>Progressive Component Ablation (Table 3)</h3>
+              <span class="chip-emerald">+2.0 avg Acc · 1,800 ms saved</span>
+            </div>
+            <p class="panel-desc">Evaluating Visual Assistant (<em>va</em>), Patch Selection (<em>vp</em>), Atomic Hint Selection (<em>vh</em>), and Reliability Scoring (<em>re</em>) on MathVista<sub>mini</sub> and OlympiadBench (MiMo-VL-RL 7B).</p>
+            <div class="table-wrap compact">
+              <table class="data-table" id="compAblationTable"></table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Spatial Grounding & Reliability Representation (Tables 6 & 7) -->
+        <div class="a-panel" id="panel-grounding">
+          <div class="two-col">
+            <div class="panel-card">
+              <h3>Do Spatial Coordinates Truly Guide Grounding? (Table 6)</h3>
+              <p class="panel-desc">Under the exact same Bernoulli budget, random coordinates drop accuracy by −1.4 pts on both benchmarks and text-only interruption yields minimal gain — proving MLLMs genuinely exploit reasoning-aligned coordinates.</p>
+              <div class="table-wrap compact">
+                <table class="data-table compact-tbl" id="hintContentTable"></table>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <h3>Reliability: Words vs. Numbers (Table 7)</h3>
+              <p class="panel-desc">Ordinal linguistic cues (<code>high / medium / low</code>) consistently outperform raw scalar confidence scores on both accuracy and latency.</p>
+              <div class="table-wrap compact">
+                <table class="data-table compact-tbl" id="relReprTable"></table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Hyperparameters k & lambda (Table 5) -->
+        <div class="a-panel" id="panel-hyper">
+          <div class="panel-card">
+            <div class="panel-top-row">
+              <h3>Sensitivity to Patch Count <em>k</em> &amp; Compactness <em>λ</em> (Table 5)</h3>
+              <span class="chip-blue">Default: k = 3, λ = 1</span>
+            </div>
+            <p class="panel-desc">Smaller <em>k</em>=3 yields sharper coordinates and lower PCA overhead, while <em>λ</em>=1 prevents diffuse large boxes from dominating the attention objective.</p>
+            <div class="table-wrap compact">
+              <table class="data-table compact-tbl" id="hyperTable"></table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 5: Multi-Seed Stochastic Stability (Table 8) -->
+        <div class="a-panel" id="panel-stability">
+          <div class="panel-card">
+            <div class="panel-top-row">
+              <h3>5-Seed Stochastic Stability (Table 8)</h3>
+              <span class="chip-emerald">p &lt; 0.001 · Lower latency variance (±0.12s vs ±0.27s)</span>
+            </div>
+            <p class="panel-desc">Across five independent random seeds on MiMo-VL-RL 7B (MathVista<sub>mini</sub>), ChainV delivers tightly bounded accuracy gains (+1.86 ± 0.09%) and stabilizes decoding latency by curbing unpredictable reflection loops.</p>
+            <div class="table-wrap compact">
+              <table class="data-table compact-tbl" id="seedTable"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ATTENTION DYNAMICS & QUALITATIVE CASE STUDY -->
+    <section class="section section-tinted" id="cases">
+      <div class="container">
+        <div class="section-head">
+          <h2>Attention Dynamics &amp; Qualitative Case Study</h2>
+          <p>Direct visual proof that ChainV reactivates cross-modal attention mid-thought and resolves real visual ambiguities that trap default slow-thinking models.</p>
+        </div>
+
+        <div class="cases-grid">
+          <div class="case-card">
+            <div class="case-kicker">Figure 5 · Attention Reactivation</div>
+            <h3>Visual Attention Surges Precisely at Hint Injection</h3>
+            <p>During default slow thinking, attention to visual assistant tokens decays steadily. At generation step 34 — the exact moment ChainV injects an atomic visual hint — cross-modal visual attention rebounds sharply, re-anchoring reasoning in visual evidence.</p>
+            <div class="fig-shell">
+              <img src="assets/figures/fig5_attention.png" alt="Figure 5: Attention composition showing visual assistant attention rising sharply at step 34 upon ChainV injection" class="zoomable" data-caption="Figure 5 — Attention ratio across generation steps on MathVista. Blue curve (Visual Assistant Tokens) surges sharply at step 34 when ChainV injects a visual hint." />
+            </div>
+          </div>
+
+          <div class="case-card">
+            <div class="case-kicker">Figure 6 · Circuit Reasoning on MathVista (MiMo-VL-RL 7B)</div>
+            <h3>Breaking Out of Ungrounded Reflection Loops</h3>
+            <p>On a Wheatstone-bridge circuit problem (correct answer: <strong>1.06 V</strong>), the base model loops through confused <code>Wait, but... Wait, no... Oh!</code> steps and outputs <strong>1.47 V ×</strong>. ChainV injects two high-quality <code>&lt;line&gt;</code> hints localizing resistors R<sub>3</sub> and R<sub>4</sub>, anchoring nodal analysis straight to <strong>1.06 V ✓</strong>.</p>
+            <div class="fig-shell">
+              <img src="assets/figures/fig6_case_circuit.png" alt="Figure 6: Qualitative comparison on a circuit reasoning problem where Base fails (1.47V) and ChainV passes (1.06V)" class="zoomable" data-caption="Figure 6 — Circuit reasoning qualitative comparison on MiMo-VL-RL 7B (MathVista): Base fails (1.47V) after repeated <wait> loops; ChainV localizes R3 and R4 via <line> hints and solves correctly (1.06V)." />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Clean Footer (No BibTeX, No Models) -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>ChainV</strong> · Think Less, See More
+      </div>
+      <div class="footer-meta">
+        <span>School of Computer Science, Peking University</span>
+        <span class="sep">·</span>
+        <a href="https://github.com/Gumpest/ChainV" target="_blank" rel="noopener noreferrer">github.com/Gumpest/ChainV</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Figure viewer">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+    <div class="lightbox-body">
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCap"></p>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
